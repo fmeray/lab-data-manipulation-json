@@ -28,6 +28,17 @@ You're working as a data analyst for a maritime safety research organization. Yo
 
 ---
 
+## Core path
+
+1. Load the dataset.
+2. Inspect columns, types, and missing values.
+3. Calculate summary statistics.
+4. Create and compare engineered features.
+5. Export the result as JSON.
+6. Load the JSON and validate the result.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to the Data Manipulation and JSON Handling lab! In this exercise, you'll work with real-world data from the Titanic disaster to practice essential data analysis skills. This lab will help you understand how to:
@@ -82,6 +93,9 @@ The Titanic dataset is available on Kaggle. You can download it from:
 1. Download the `train.csv` file
 2. Save it in your `data` folder as `titanic.csv`
 3. Make sure your file structure looks like this:
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 your-project/
 ├── titanic_analysis.py
@@ -89,7 +103,12 @@ your-project/
     └── titanic.csv
 ```
 
+</details>
+
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 """
 Titanic Data Analysis and JSON Export
@@ -116,6 +135,8 @@ print(f"Data directory: {DATA_DIR}")
 print(f"CSV file location: {CSV_FILE}")
 ```
 
+</details>
+
 Tip: if you are not using the NumPy library, this code will need to be adapted.
 
 **Expected outcome:** You should have a project structure with the data folder and your Python script ready.
@@ -134,12 +155,17 @@ Tip: if you are not using the NumPy library, this code will need to be adapted.
 3. View the first few rows
 
 **Code template for verification:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
     print(f"Dataset loaded successfully! Shape: {df.shape}")
     print(f"\nColumns: {list(df.columns)}")
     print(f"\nFirst few rows:")
     print(df.head())
 ```
+
+</details>
 ---
 
 ### Step 3: Calculating Descriptive Statistics
@@ -152,6 +178,9 @@ Tip: if you are not using the NumPy library, this code will need to be adapted.
 3. Display the results in a clear format
 
 **Code template:**
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 
 
@@ -160,6 +189,8 @@ numeric_columns = 'your code here'
 # Calculate statistics (.mean, median, std)
 
 ```
+
+</details>
 
 **Expected outcome:** You should see mean, median, and standard deviation calculated for columns like Age, Fare, SibSp, Parch, etc.
 
@@ -177,6 +208,9 @@ numeric_columns = 'your code here'
 3. Identify which columns have the most missing data
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Count missing values
 print("\n" + "="*50)
@@ -190,6 +224,8 @@ for col in df.columns:
     missing_percent = (missing_count / len(df)) * 100
     
 ```
+
+</details>
 
 **Expected outcome:** You should identify that Age has missing values (around 177 missing, around 20%), Cabin has many missing values (around 77%), and Embarked has a few missing values (around 0.2%).
 
@@ -208,6 +244,9 @@ for col in df.columns:
 4. Analyze how these features differ between survivors and non-survivors
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Create a copy of the dataframe for feature engineering
 df_features = df.copy()
@@ -261,6 +300,8 @@ print(f"  Not Survived mean: {not_survived['FamilySize'].mean():.2f}")
 print(f"  Difference: {abs(survived['FamilySize'].mean() - not_survived['FamilySize'].mean()):.2f}")
 ```
 
+</details>
+
 **Checkpoint:** Verify that your engineered features are created correctly and show meaningful differences between survival groups. Can you think about any other new feature? What insights do these features provide?
 
 ---
@@ -277,6 +318,9 @@ print(f"  Difference: {abs(survived['FamilySize'].mean() - not_survived['FamilyS
 Tip: It is good practice to encapsulate related functionality within a class and to take your time to structure it well. It will make your code cleaner and easier to maintain on the long run. If you want to take this one step further, you can also add new methods inside TitanicDataset for handling statistics, missing values, and feature engineering.
 
 **Code template:**
+
+<details>
+<summary>Show code for this step (python)</summary>
 
 ```python
 # Step 3: Create Classes for JSON Export
@@ -381,6 +425,8 @@ if 'df_engineered' in locals() and not df_engineered.empty:
     pass  # Remove this when you add your code
 ```
 
+</details>
+
 **Expected outcome:** You should have a complete class that processes the data and exports it to JSON format.
 
 **Checkpoint:** Run your script and verify that:
@@ -403,6 +449,9 @@ if 'df_engineered' in locals() and not df_engineered.empty:
 3. Check that the JSON is valid and can be parsed
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Additional validation: Load and inspect JSON
 with open(JSON_FILE, 'r', encoding='utf-8') as f:
@@ -410,6 +459,8 @@ with open(JSON_FILE, 'r', encoding='utf-8') as f:
 
 # Print summary of JSON data and verify content
 ```
+
+</details>
 
 **Expected outcome:** You should see the JSON file loaded successfully with all expected data structures.
 
@@ -423,38 +474,10 @@ with open(JSON_FILE, 'r', encoding='utf-8') as f:
 
 ## Submission Guidelines
 
-### What to Submit
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-**Required deliverables:**
-- [ ] Your complete `titanic_analysis.py` file with all code implemented
-- [ ] The exported `titanic_processed.json` file from the `data` folder
-- [ ] A screenshot or text output showing:
-  - Statistics calculations
-  - Missing value analysis
-  - Feature engineering results
-  - JSON export confirmation
-- [ ] A brief explanation (2-3 sentences) describing:
-  - Which engineered features you created
-  - How these features help differentiate between survivors and non-survivors
-  - What you learned about using classes for data processing
-
-### How to Submit
-
-**Upload your work:**
-1. **For code files:** Upload your `titanic_analysis.py` file
-2. **For JSON file:** Upload your `titanic_processed.json` file
-3. **For screenshots:** Upload PNG or JPG images showing your output
-4. **For text output:** Copy and paste the output into the submission field
-
-**Important notes:**
-- Make sure your code runs without errors
-- Include comments in your code explaining key sections
-- Test your JSON file by trying to load it in a JSON validator
-- Your JSON should be properly formatted and readable
-
-**Due date:** Check with your instructor for the specific due date.
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -570,3 +593,38 @@ These skills form the foundation for more advanced machine learning and AI work.
 ---
 
 *Good luck with your Titanic data analysis! Remember to explore the data, ask questions, and don't hesitate to experiment with different features.*
+
+## Progressive tips and templates
+
+Use this section after you try the core path.
+
+### Tip 1: Inspect before you transform
+
+Print the shape, column names, data types, and missing-value counts before you create features.
+
+### Tip 2: Keep the export boundary clear
+
+Pass a DataFrame into one export function. Return a JSON file path or a clear error.
+
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.

@@ -1,7 +1,5 @@
 # Data Manipulation + JSON Handling
 
-**Track:** Module 1 — AI basics & Python · **When:** Week 1, Day 4 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files
